@@ -1,20 +1,51 @@
+[![CI](https://github.com/V4row/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/V4row/myportofolio_mobile/actions/workflows/main.yaml)
+
 # myportofolio_mobile
 
 A new Flutter project.
 
-## Getting Started
+## Information
 
-This project is a starting point for a Flutter application.
+Nama: Vebian Francois Ariftya Manurung
 
-A few resources to get you started if this is your first Flutter project:
+NPM: 2506543363
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Kelas: PBP D
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Setup
+
+- URL Website: [https://vebian-francois-myportofolio.pws.cs.ui.ac.id](https://vebian-francois-myportofolio.pws.cs.ui.ac.id/)
+- Endpoint: https://vebian-francois-myportofolio.pws.cs.ui.ac.id/api/v1/
+- Repo Backend: https://github.com/V4row/myportofolio.git
+
+Clone repo dan install dependensi yang dibutuhkan
+```bash
+git clone https://github.com/V4row/myportofolio_mobile.git
+```
+Masuk kedalam direktori (root folder) yang baru saja diclone dan jalankan
+```bash
+flutter pub get
+```
+Siapkan file *.g.dart
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+Untuk menjalankan aplikasi (beberapa cara)
+- browser chronium
+```bash
+flutter run -d chrome --web-port=8080 --dart-define=API_BASE_URL=https://vebian-francois-myportofolio.pws.cs.ui.ac.id
+```
+- Android lewat kabel (debugging)
+```bash
+flutter run --dart-define=API_BASE_URL=https://vebian-francois-myportofolio.pws.cs.ui.ac.id
+```
+
+- atau jika ingin menjalan secara lokal dengan membuat database sendiri dari repo backend sebelumnya
+```bash
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
+```
+
+> > Pastikan anda memiliki flutter ( < 3.50 kalau proyek saya), dart dan tempat untuk menjalankannya (browser chronium, android Studio, dll)
 
 ## Tugas
 
@@ -158,6 +189,19 @@ Warna background pada Appbar, warna yang mewariskan dari colorScheme.primary ada
     Contoh nilai yang ditolak oleh validasi adalah mengosongkan atau hanya mengisi input Nama dengan spasi ("  "). Pada awalnnya di cek apakah input bernilai null (ada ? untuk memperbolehkan suatu variabel bernilai null) atau ketika ditrim (menghilangkan spasi di depan dan belakang/kalau hanya spasi otomatis jadi string kosong "") dan cek kosong atau tidaknya. Terdekteksi dan pesan error/peringatan akan muncul. return null jika valid, karena tidak ada pesan yang perlu ditampilkan
 
 > Saya menggunakan model AI Gemini dalam pengerjaan tugas ini. Yaitu untuk membuat validasi format url, dimana saya membuat validasi sederhana saja dalam bentuk psudocode dan meminta bantuan untuk menulisnya dalam bahasa dart. Lalu pada cara memakai dan mengimplementasikan `showDatePicker()` seperti yang diberitaukan di soal Tugas sekaligus diberikan cara untuk membuat format tanggalnya agar jam tidak perlu masuk (Defaultnya DateTime ada).
+
+### Tugas 9
+
+1. `@JsonSerializable(fieldRename: FieldRename.snake)` digunakan untuk menjaga format API yang digunakan. Karena pada proyek Flutter menggunakan camel case, contohnya techStack, sedangkan DRF memakai tech_stack (snake case), maka akan di otomatis akan di convert untuk menghidari kesalahan penulisan. Lalu `@JsonKey(includeToJson: false)` berguna untuk memastikan field yang ada di bagian readonly pada DRF seperti id dapat dibaca misal dalam GET (fromJson), tetapi tidak menjadi input atau tidak dikirim saat POST dan lainnya (toJson). Jika langsung mengirim `Map<String, dynamic>` mentah akan ada kemungkinan bug seperti kesalahan penulisan kata (misal mengirim field techStack padahal tidak ada atau salah format tanggal) atau malah ikut mengirim field readonly seperti id di metode seperti POST 
+
+2. `Future` yang diteruskan ke `FutureBuilder` harus diinisialisasi di dalam `initState()` karena metode `build()` di Flutter sering dipakai atau dipanggil seperti ketika mengubah state atau lainnya. Jika langsung diinisialisasi didalam `build()`, maka setiap pemanggilan juga memicu request baru dan membuang resource serta membuat aplikasi sering loading. Dengan memakai `initState()` pemanggilan request hanya dilakukan sekali atau ketika `_reload()`. Kemudian `ApiClient` mengirim `ApiException` untuk respons non 2xx agar dapat memberikan hasil dan konteks yang jelas kesalahan yang terjadi, jika memakai nilai null, maka informasi error yang didapat kurang jelas masalahnya apa
+
+3. `SessionAuthentication` pada proyek django bersifat stateful melalui session dan cookie yang menyimpan token csrf yang dikelola oleh browser, jadi setiap request yang mengubah membutuhkan token tersebut sebagai sistem perlindungan. Sedangkan `TokenAuthentication` bersifat stateless, menggunakan token untuk verifikasi tanpa membutuhkan csrf. Karena app flutter sendiri tidak memiliki cookie, penggunaan token ini menjadi seperti kunci penggantinya. Tapi `SessionAuthentication` tetap digunakan pada proyek django agar aplikasi tetap dapat diakses lewat browser, sementara tetap dapat mengirimkan data ke app flutter menggunakan Token.
+
+4. `build` (CI) berperan untuk memverifikasi kualitas kode dengan beberapa pemeriksaan, seperti menginstall dependensi, menjalankan setup `dart run build_runner build --delete-conflicting-outputs` (disini file *.g.dart dibuat otomatis, oleh karena tidak apa dimasukkan kedalam .gitignore karena nanti CI membuatnya sendiri dengan perintah ini), memerikasa format kode, analisis dan testing kode coverage. Sedangkan `build_apk` (CD) berperan menyiapkan aplikasi untuk diinstal, jadi menyiapkan flutter, depensi dan setup lagi, lalu mengkomplikasinya menjadi aplikasi android siap unduh dan uji. Tetapi bagian ini hanya dapat berjalan jika pemeriksaan CI berhasil dengan aman, jika CI gagal maka CD tidak akan dijalankan/diskip
+
+>Saya memakai bantuan AI model GEMINI dalam pengerjaan tutorial dan tugas, yaitu pada bagian memahami dan mengerjakan TODO dan masalah format waktu di model experience
+
 ## Learning Source
 - https://dev.to/alaminkarno/why-you-should-care-about-buildcontext-in-flutter-the-one-mistake-that-cost-me-hours-5fn3
 - https://ritikprajapat.medium.com/understanding-flutters-widget-tree-d9b7d78585d6

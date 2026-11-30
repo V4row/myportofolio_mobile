@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
@@ -36,6 +37,15 @@ class ItemCard extends StatelessWidget {
             );
           }
 
+          if (item.name == "Lihat Pengalaman") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceListScreen(),
+              ),
+            );
+          }
+
           if (item.name == "Tambah Proyek") {
             if (!await ensureLoggedIn(context)) return;
             if (!context.mounted) return;
@@ -46,6 +56,8 @@ class ItemCard extends StatelessWidget {
           }
 
           if (item.name == "Tambah Pengalaman") {
+            if (!await ensureLoggedIn(context)) return;
+            if (!context.mounted) return;
             Navigator.push(
               context,
               MaterialPageRoute(
