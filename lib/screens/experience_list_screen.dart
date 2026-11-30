@@ -116,9 +116,8 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => ExperienceDetailScreen(
-                            experience: experience,
-                          ),
+                          builder: (context) =>
+                              ExperienceDetailScreen(experience: experience),
                         ),
                       );
                     },

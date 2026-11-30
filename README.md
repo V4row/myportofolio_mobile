@@ -1,3 +1,5 @@
+[![CI](https://github.com/V4row/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/V4row/myportofolio_mobile/actions/workflows/main.yaml)
+
 # myportofolio_mobile
 
 A new Flutter project.

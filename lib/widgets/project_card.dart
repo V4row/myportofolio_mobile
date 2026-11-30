@@ -56,6 +56,8 @@ class ItemCard extends StatelessWidget {
           }
 
           if (item.name == "Tambah Pengalaman") {
+            if (!await ensureLoggedIn(context)) return;
+            if (!context.mounted) return;
             Navigator.push(
               context,
               MaterialPageRoute(
